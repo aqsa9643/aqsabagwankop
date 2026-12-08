@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Booking Portal - Elite Study Rooms</title>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="firstpageweb.html">
+        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>ELITE<br><small>Study Rooms</small></span>
+      </a>
+      <nav class="nav-actions">
+        <a class="button secondary" href="firstpageweb.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="button secondary" href="adminpass.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
+        <a class="button secondary" href="slottinng2.php"><i class="fa-solid fa-table-cells"></i> PHP Slotting</a>
+        <a class="button secondary" href="userauth.php"><i class="fa-solid fa-user"></i> User Access</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-panel">
+        <p class="eyebrow"><i class="fa-solid fa-calendar-check"></i> User Slot Booking</p>
+        <h1>Reserve your exact desk like a bus seat.</h1>
+        <p class="lead">Choose Switch Desk, PC Desk, Group Table, or Board Room, then pick the exact seat or room number for your date and time slot.</p>
+        <div class="status-strip">
+          <div class="metric"><strong id="roomCount">0</strong><span>Active Rooms</span></div>
+          <div class="metric"><strong id="slotCount">0</strong><span>Daily Slots</span></div>
+          <div class="metric"><strong id="todayCount">0</strong><span>Today Bookings</span></div>
+        </div>
+        <div id="userSessionCard" class="notice">
+          Please login from <a href="userauth.php">User Access</a> before creating bookings.
+        </div>
+      </div>
+
+      <form id="bookingForm" class="panel grid" autocomplete="on">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow"><i class="fa-solid fa-pen-to-square"></i> Reservation</p>
+            <h2>Student Details</h2>
+          </div>
+          <div class="actions">
+            <span id="dbMode" class="badge">Checking database</span>
+            <button id="logoutUserBtn" class="button secondary" type="button" hidden><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label for="userName">Full Name</label>
+            <input id="userName" name="userName" required placeholder="Student name" readonly>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" required inputmode="tel" placeholder="10 digit mobile" readonly>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="student@email.com" readonly>
+          </div>
+          <div class="field">
+            <label for="userLocation">Location</label>
+            <input id="userLocation" name="userLocation" placeholder="Account location" readonly>
+          </div>
+          <div class="field">
+            <label for="bookingDate">Date</label>
+            <input id="bookingDate" name="bookingDate" type="date" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="roomSelect">Room / Zone</label>
+          <select id="roomSelect" name="roomSelect" required></select>
+        </div>
+
+        <div class="field">
+          <label>Available Slots</label>
+          <div id="slotGrid" class="slot-grid"></div>
+        </div>
+
+        <div class="field">
+          <label>Desk / Room Map</label>
+          <div class="reservation-map">
+            <div class="map-legend">
+              <span><i class="legend-dot free"></i>Available</span>
+              <span><i class="legend-dot selected"></i>Selected</span>
+              <span><i class="legend-dot booked"></i>Booked</span>
+            </div>
+            <div id="seatMap" class="seat-map"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" placeholder="Optional request, exam timing, group size, etc."></textarea>
+        </div>
+
+        <input id="paymentMethod" name="paymentMethod" type="hidden" value="cash">
+        <input id="paymentReference" name="paymentReference" type="hidden" value="">
+        <div class="notice">
+          Amount: Rs.<span id="paymentAmount">0</span> | Payment opens after admin approval.
+        </div>
+
+        <button id="submitBooking" class="button" type="submit">
+          <i class="fa-solid fa-paper-plane"></i> Send Booking Request
+        </button>
+        <div id="bookingMessage" class="notice" hidden></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow"><i class="fa-solid fa-receipt"></i> Your Recent Requests</p>
+          <h2>Booking Status</h2>
+        </div>
+        <button id="refreshBtn" class="button secondary" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="bookingList" class="list"></div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./userportal.js"></script>
+</body>
+</html>

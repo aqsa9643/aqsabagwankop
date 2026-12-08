@@ -1,0 +1,6 @@
+{
+  "name": "Elite Study Room",
+  "description": "AI-powered Study Room Management System with Gemini study & PDF assistant, smart visual seat layout, duplicate booking prevention, and predictive occupancy analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
